@@ -1,1 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Трекер ДЗ</title>
+</head>
+<body>
+  <h2>Трекер домашних заданий</h2>
+  <input id="task" placeholder="Название задания">
+  <input id="date" type="date">
+  <button onclick="add()">Добавить</button>
+  <ul id="list"></ul>
+
+  <script>
+    let tasks = [];
+    function add() {
+      const name = document.getElementById('task').value.trim();
+      const date = document.getElementById('date').value;
+      if (!name || !date) return alert('Заполните название и срок!');
+      tasks.push({ name, date, done: false });
+      tasks.sort((a, b) => a.date.localeCompare(b.date));
+      render();
+    }
+    function toggle(i) {
+      tasks[i].done = !tasks[i].done;
+      render();
+    }
+    function render() {
+      const ul = document.getElementById('list');
+      ul.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggle(${i})"> 
+                        <span style="text-decoration:${t.done ? 'line-through' : 'none'}">${t.date} — ${t.name}</span>`;
+        ul.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
 
